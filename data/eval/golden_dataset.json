@@ -1,0 +1,211 @@
+{
+  "corpus": [
+    {
+      "id": "doc_01",
+      "text": "Authentication Error ERR_AUTH_EXPIRED: Thrown when the client JSON Web Token (JWT) has surpassed its 3600-second expiration window. Clients must initiate a refresh token handshake against /api/v1/auth/refresh to obtain a new Bearer token."
+    },
+    {
+      "id": "doc_02",
+      "text": "Rate Limiting Policy ERR_RATE_429: API endpoints are rate-limited to 100 requests per minute per IP address. When exceeded, the server responds with HTTP 429 Too Many Requests and a Retry-After response header."
+    },
+    {
+      "id": "doc_03",
+      "text": "PostgreSQL Connection Pooling: The backend employs PgBouncer with a maximum pool size of max_connections=500. Excess connection attempts trigger connection timeout error ERR_POOL_EXHAUSTED after 3000ms."
+    },
+    {
+      "id": "doc_04",
+      "text": "Employee Annual Leave & PTO Policy: Full-time employees are entitled to 22 working days of paid vacation per calendar year. Up to 5 unused PTO days can be rolled over to the first quarter of the following fiscal year."
+    },
+    {
+      "id": "doc_05",
+      "text": "Health Insurance Benefits: Comprehensive medical, dental, and vision coverage begins on the first day of the calendar month following employment commencement. Dependent coverage is subsidized at 75% by the company."
+    },
+    {
+      "id": "doc_06",
+      "text": "Database Read Replicas & Scaling: Read queries should target the read-replica endpoint db-ro.internal:5432 to offload read traffic from the primary write master node, keeping read replication lag under 50ms."
+    },
+    {
+      "id": "doc_07",
+      "text": "Redis Caching Strategy: Frequently accessed user profile sessions are cached in Redis with a Time-To-Live (TTL) of 900 seconds. Cache invalidation is triggered synchronously on profile mutation events via Redis PUB/SUB."
+    },
+    {
+      "id": "doc_08",
+      "text": "Kafka Event Bus Conventions: All event schemas must be registered in the Confluent Schema Registry using Apache Avro format. Topic naming format must strictly adhere to domain.entity.event-type (e.g., billing.invoice.generated)."
+    },
+    {
+      "id": "doc_09",
+      "text": "Refund Policy & Dispute Resolution: Customers are eligible for a 100% money-back refund within 30 days of initial purchase. Chargeback disputes submitted without prior support ticket escalation incur a $25 merchant processing fee."
+    },
+    {
+      "id": "doc_10",
+      "text": "CI/CD Pipeline SLA & Merge Gates: GitHub Actions pull request workflows must execute test suites within 10 minutes. Merging into the main branch is blocked if code coverage drops below 80% or if unit tests fail."
+    },
+    {
+      "id": "doc_11",
+      "text": "Docker Container Security: Base images must use minimal Alpine or distroless distributions. Containers must run as an unprivileged non-root user (UID 10001) and possess read-only root filesystems where feasible."
+    },
+    {
+      "id": "doc_12",
+      "text": "S3 Data Retention & Archival: Application logs stored in Amazon S3 transition from S3 Standard to S3 Infrequent Access (IA) after 30 days, and are automatically moved to S3 Glacier Flexible Retrieval after 90 days."
+    },
+    {
+      "id": "doc_13",
+      "text": "Kubernetes Pod Autoscaling: The Horizontal Pod Autoscaler (HPA) monitors CPU and memory thresholds, scaling deployment replicas between 3 and 25 pods when target average CPU utilization exceeds 70%."
+    },
+    {
+      "id": "doc_14",
+      "text": "Microservice Distributed Tracing: All inbound and outbound HTTP requests must propagate the traceparent header according to the W3C Trace Context specification to enable end-to-end OpenTelemetry distributed tracing."
+    },
+    {
+      "id": "doc_15",
+      "text": "Secret Management & Rotation: Production API keys and database credentials are stored in HashiCorp Vault. Automated credential rotation occurs every 90 days, with dynamic database lease tokens expiring after 24 hours."
+    },
+    {
+      "id": "doc_16",
+      "text": "Remote Work Equipment Stipend: Newly hired remote engineers receive a one-time home office equipment reimbursement up to $1,500 during their first 60 days of employment for monitors, desks, and ergonomic chairs."
+    },
+    {
+      "id": "doc_17",
+      "text": "GraphQL Query Complexity Limits: The GraphQL gateway enforces a maximum query depth of 7 nested levels and a maximum query complexity score of 250 to mitigate denial-of-service risks from deeply nested queries."
+    },
+    {
+      "id": "doc_18",
+      "text": "On-Call Incident Escalation: P1 outages require an incident commander and an initial response on PagerDuty within 15 minutes. If unacknowledged within 15 minutes, PagerDuty automatically escalates to the secondary on-call engineer."
+    },
+    {
+      "id": "doc_19",
+      "text": "Password Policy & MFA Requirements: Passwords must be at least 14 characters long and contain alphanumeric and special symbols. Multi-Factor Authentication (MFA) via FIDO2 WebAuthn hardware security keys or TOTP is strictly mandatory for all employees."
+    },
+    {
+      "id": "doc_20",
+      "text": "Stripe Webhook Processing: Webhook events from Stripe must verify the cryptographic signature in Stripe-Signature header using the endpoint signing secret before processing payment intents or subscription lifecycle changes."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "q01",
+      "text": "What does error code ERR_AUTH_EXPIRED mean and how to fix it?",
+      "ground_truth_ids": ["doc_01"]
+    },
+    {
+      "query_id": "q02",
+      "text": "How many days of paid vacation do employees receive each year?",
+      "ground_truth_ids": ["doc_04"]
+    },
+    {
+      "query_id": "q03",
+      "text": "What is the max pool size for PgBouncer connection pooling and what error is thrown when exhausted?",
+      "ground_truth_ids": ["doc_03"]
+    },
+    {
+      "query_id": "q04",
+      "text": "What HTTP status code and header are returned for ERR_RATE_429?",
+      "ground_truth_ids": ["doc_02"]
+    },
+    {
+      "query_id": "q05",
+      "text": "What is the policy for 30 day customer purchase refunds and chargebacks?",
+      "ground_truth_ids": ["doc_09"]
+    },
+    {
+      "query_id": "q06",
+      "text": "What is the time-to-live for Redis user session caching and how is invalidation triggered?",
+      "ground_truth_ids": ["doc_07"]
+    },
+    {
+      "query_id": "q07",
+      "text": "How does Horizontal Pod Autoscaler decide when to scale pod replicas in Kubernetes?",
+      "ground_truth_ids": ["doc_13"]
+    },
+    {
+      "query_id": "q08",
+      "text": "How often are production API credentials rotated in HashiCorp Vault?",
+      "ground_truth_ids": ["doc_15"]
+    },
+    {
+      "query_id": "q09",
+      "text": "What is the reimbursement limit for remote work home office equipment?",
+      "ground_truth_ids": ["doc_16"]
+    },
+    {
+      "query_id": "q10",
+      "text": "What naming format is enforced for Kafka topics in the Confluent Schema Registry?",
+      "ground_truth_ids": ["doc_08"]
+    },
+    {
+      "query_id": "q11",
+      "text": "What header must be forwarded for OpenTelemetry distributed tracing across microservices?",
+      "ground_truth_ids": ["doc_14"]
+    },
+    {
+      "query_id": "q12",
+      "text": "What are the security requirements for Docker container root user and base images?",
+      "ground_truth_ids": ["doc_11"]
+    },
+    {
+      "query_id": "q13",
+      "text": "When are logs in Amazon S3 transitioned to Glacier Flexible Retrieval?",
+      "ground_truth_ids": ["doc_12"]
+    },
+    {
+      "query_id": "q14",
+      "text": "What is the maximum query depth allowed by the GraphQL gateway?",
+      "ground_truth_ids": ["doc_17"]
+    },
+    {
+      "query_id": "q15",
+      "text": "What is the initial response SLA for P1 outages before PagerDuty escalates to secondary?",
+      "ground_truth_ids": ["doc_18"]
+    },
+    {
+      "query_id": "q16",
+      "text": "What header is checked to verify cryptographic signatures on Stripe webhooks?",
+      "ground_truth_ids": ["doc_20"]
+    },
+    {
+      "query_id": "q17",
+      "text": "What is the minimum password length and MFA requirement for staff?",
+      "ground_truth_ids": ["doc_19"]
+    },
+    {
+      "query_id": "q18",
+      "text": "Which host and port should read-only database queries target to reduce master lag?",
+      "ground_truth_ids": ["doc_06"]
+    },
+    {
+      "query_id": "q19",
+      "text": "What code coverage percentage is required to merge a PR in the CI/CD pipeline?",
+      "ground_truth_ids": ["doc_10"]
+    },
+    {
+      "query_id": "q20",
+      "text": "How much does the company subsidize health insurance for dependents?",
+      "ground_truth_ids": ["doc_05"]
+    },
+    {
+      "query_id": "q21",
+      "text": "ERR_POOL_EXHAUSTED 3000ms",
+      "ground_truth_ids": ["doc_03"]
+    },
+    {
+      "query_id": "q22",
+      "text": "UID 10001 unprivileged non-root",
+      "ground_truth_ids": ["doc_11"]
+    },
+    {
+      "query_id": "q23",
+      "text": "db-ro.internal:5432 endpoint",
+      "ground_truth_ids": ["doc_06"]
+    },
+    {
+      "query_id": "q24",
+      "text": "taking time off during summer holidays for personal trips",
+      "ground_truth_ids": ["doc_04"]
+    },
+    {
+      "query_id": "q25",
+      "text": "handling extreme sudden web traffic surges by launching more compute instances dynamically",
+      "ground_truth_ids": ["doc_13"]
+    }
+  ]
+}

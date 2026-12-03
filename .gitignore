@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+*.env
+
+# Python & Virtual Environments
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Testing & Caches
+.pytest_cache/
+.coverage
+htmlcov/
+*.swp
+*.swo
+
+# Local Vector Store data
+data/chroma/
+data/uploads/sample.pdf
+
+# OS specific
+.DS_Store
+Thumbs.db
